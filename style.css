@@ -500,15 +500,20 @@ body.downloads-page {
 }
 
 .download-row__buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-end;
+    --button-column-width: 8rem;
+    --button-gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, min(100%, var(--button-column-width)));
+    gap: var(--button-gap);
+    width: 100%;
+    max-width: calc(3 * var(--button-column-width) + 2 * var(--button-gap));
+    justify-content: end;
 }
 
 .download-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     padding: 6px 12px;
     font-size: 0.8rem;
@@ -558,6 +563,15 @@ body.downloads-page {
     content: "SourceForge";
 }
 
+.download-btn--chocolatey::before {
+    width: 18px;
+    background-image: url("Resources/icons/chocolatey.svg");
+}
+
+.download-btn--chocolatey::after {
+    content: "Chocolatey";
+}
+
 .download-btn:hover {
     background: #f5f5f5;
     border-color: #bbb;
@@ -579,8 +593,7 @@ body.downloads-page {
     }
 
     .download-row__buttons {
-        width: 100%;
-        justify-content: flex-start;
+        justify-content: start;
     }
 
     .version-card__header {
